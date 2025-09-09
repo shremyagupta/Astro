@@ -39,6 +39,17 @@ export default function ChatPage() {
   const [language, setLanguage] = useState<'hindi' | 'english'>('hindi')
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
+  // Check for topic parameter from profession cards
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search)
+    const topic = urlParams.get('topic')
+    if (topic) {
+      const topicMessage = `I am a ${topic}. Please provide me with specialized guidance for my profession.`
+      setInput(topicMessage)
+      // Don't call handleSend here as it might cause issues
+    }
+  }, [])
+
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
   }
@@ -202,13 +213,13 @@ export default function ChatPage() {
             </Link>
             
             <div className="flex items-center space-x-2">
-              <Sparkles className="w-6 h-6 text-purple-400 animate-twinkle" />
+              <Sparkles className="w-6 h-6 text-amber-400 animate-twinkle" />
               <span className="text-xl font-bold glow-text">Cosmic Chat</span>
             </div>
 
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-2">
-                <Languages className="w-4 h-4 text-purple-400" />
+                <Languages className="w-4 h-4 text-amber-400" />
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value as 'hindi' | 'english')}
@@ -218,7 +229,7 @@ export default function ChatPage() {
                   <option value="english">English</option>
                 </select>
               </div>
-              <Link href="/profile" className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors">
+              <Link href="/profile" className="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg transition-colors">
                 My Profile
               </Link>
             </div>
@@ -247,7 +258,7 @@ export default function ChatPage() {
                   
                   <div className={`rounded-lg p-4 ${
                     message.type === 'user'
-                      ? 'bg-purple-600 text-white'
+                      ? 'bg-amber-600 text-white'
                       : 'bg-white/10 text-gray-100'
                   }`}>
                     <p className="text-sm leading-relaxed">{message.content}</p>
@@ -262,14 +273,14 @@ export default function ChatPage() {
             {isTyping && (
               <div className="flex justify-start">
                 <div className="flex items-start space-x-3">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 flex items-center justify-center">
                     <Bot className="w-4 h-4" />
                   </div>
                   <div className="bg-white/10 rounded-lg p-4">
                     <div className="flex space-x-1">
-                      <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce"></div>
-                      <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                      <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                      <div className="w-2 h-2 bg-amber-400 rounded-full animate-bounce"></div>
+                      <div className="w-2 h-2 bg-amber-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                      <div className="w-2 h-2 bg-amber-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
                     </div>
                   </div>
                 </div>
@@ -280,13 +291,13 @@ export default function ChatPage() {
           </div>
 
           {/* Quick Questions */}
-          <div className="p-4 border-t border-purple-500/20">
+          <div className="p-4 border-t border-amber-500/20">
             <div className="flex flex-wrap gap-2 mb-4">
               {quickQuestions.map((question, index) => (
                 <button
                   key={index}
                   onClick={() => setInput(question)}
-                  className="bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 text-sm px-3 py-1 rounded-full border border-purple-500/30 transition-colors"
+                  className="bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 text-sm px-3 py-1 rounded-full border border-amber-500/30 transition-colors"
                 >
                   {question}
                 </button>
@@ -295,21 +306,21 @@ export default function ChatPage() {
           </div>
 
           {/* Input */}
-          <div className="p-4 border-t border-purple-500/20">
+          <div className="p-4 border-t border-amber-500/20">
             <div className="flex space-x-3">
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyPress={handleKeyPress}
-                placeholder={language === 'hindi' ? "अपने भाग्य के बारे में कुछ भी पूछें..." : "Ask me anything about your destiny..."}
-                className="flex-1 bg-white/10 border border-purple-500/30 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-purple-500"
-              />
-              <button
-                onClick={handleSend}
-                disabled={!input.trim() || isTyping}
-                className="bg-purple-600 hover:bg-purple-700 disabled:bg-gray-600 text-white px-4 py-3 rounded-lg transition-colors"
-              >
+                              <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyPress={handleKeyPress}
+                  placeholder={language === 'hindi' ? "अपने भाग्य के बारे में कुछ भी पूछें..." : "Ask me anything about your destiny..."}
+                  className="flex-1 bg-white/10 border border-amber-500/30 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-amber-500"
+                />
+                <button
+                  onClick={handleSend}
+                  disabled={!input.trim() || isTyping}
+                  className="bg-amber-600 hover:bg-amber-700 disabled:bg-gray-600 text-white px-4 py-3 rounded-lg transition-colors"
+                >
                 <Send className="w-5 h-5" />
               </button>
             </div>
